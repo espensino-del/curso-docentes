@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bússola de Aprendizagem | ACADEPPEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-bg:#ffffff;
+    --color-surface:#ffffff;
+    --color-primary-dark:#000000;
+    --color-primary:#000000;
+    --color-primary-light:#f4b400;
+    --color-accent:#f4b400;
+    --color-text:#1f2430;
+    --color-text-muted:#5b6472;
+    --color-border:#d8dee6;
+    --radius:10px;
+    --shadow-card:0 10px 30px rgba(12,45,87,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Public Sans', 'Segoe UI', Arial, sans-serif;
+    background:var(--color-bg);
+    color:var(--color-text);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- Barra institucional superior ---------- */
+  .topbar{
+    background:var(--color-primary-dark);
+    color:#dfe8f5;
+    font-size:12.5px;
+    letter-spacing:.02em;
+  }
+  .topbar-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:6px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .topbar a{color:#dfe8f5;text-decoration:none;opacity:.9;}
+  .topbar a:hover{opacity:1;text-decoration:underline;}
+  .topbar-links{display:flex;gap:16px;}
+
+  /* ---------- Cabeçalho principal ---------- */
+  header.site-header{
+    background:linear-gradient(180deg,var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color:#fff;
+    border-bottom:4px solid var(--color-accent);
+  }
+  .header-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:22px 20px 26px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .brasao{
+    width:52px;height:52px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.12);
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.35);
+  }
+  .brasao svg{width:30px;height:30px;}
+  .header-text .eyebrow{
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:#ffffff;
+    margin:0 0 4px;
+    font-weight:600;
+  }
+  .header-text h1{
+    margin:0;
+    font-size:26px;
+    font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .header-text p.subtitle{
+    margin:6px 0 0;
+    font-size:14.5px;
+    color:#ffffff;
+    font-weight:400;
+  }
+
+  /* ---------- Conteúdo principal ---------- */
+  main{
+    flex:1;
+    max-width:780px;
+    width:100%;
+    margin:0 auto;
+    padding:34px 20px 60px;
+  }
+
+  .intro{
+    text-align:center;
+    margin-bottom:26px;
+  }
+  .intro h2{
+    font-size:19px;
+    margin:0 0 6px;
+    color:var(--color-primary-dark);
+  }
+  .intro p{
+    margin:0;
+    color:var(--color-text-muted);
+    font-size:14.5px;
+  }
+
+  .progress-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .progress-track{
+    flex:1;
+    height:8px;
+    background:var(--color-border);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:#f4b400;
+    width:0%;
+    transition:width .25s ease;
+  }
+  .progress-label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--color-primary-dark);
+    white-space:nowrap;
+  }
+
+  /* ---------- Cartão ---------- */
+  .card-stage{
+    perspective:1600px;
+    margin-bottom:22px;
+  }
+  .card{
+    position:relative;
+    width:100%;
+    min-height:280px;
+    transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    cursor:pointer;
+  }
+  .card.flipped{transform:rotateY(180deg);}
+  .card-face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    background:var(--color-surface);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-card);
+    border:1px solid var(--color-border);
+    padding:34px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .card-face .tag{
+    position:absolute;
+    top:16px;
+    left:20px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  .card-front .tag{background:#e8f0fc;color:var(--color-primary);}
+  .card-back{transform:rotateY(180deg);}
+  .card-back .tag{background:#fdf1cf;color:#8a6400;}
+  .card-face .card-text{
+    font-size:19px;
+    line-height:1.5;
+    font-weight:600;
+    color:var(--color-text);
+    margin-top:14px;
+  }
+  .card-back .card-text{font-weight:500;font-size:17.5px;}
+  .card-face .hint{
+    position:absolute;
+    bottom:14px;
+    right:18px;
+    font-size:12px;
+    color:var(--color-text-muted);
+  }
+  .card-number{
+    position:absolute;
+    top:16px;
+    right:20px;
+    font-size:12px;
+    color:var(--color-text-muted);
+    font-weight:600;
+  }
+
+  /* ---------- Controles ---------- */
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  button{
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    border-radius:8px;
+    padding:11px 18px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:background .15s ease, transform .1s ease, border-color .15s ease;
+  }
+  button:active{transform:translateY(1px);}
+  .btn-primary{background:var(--color-primary);color:#fff;}
+  .btn-primary:hover{background:var(--color-primary-light);}
+  .btn-secondary{background:#fff;color:var(--color-primary);border-color:var(--color-border);}
+  .btn-secondary:hover{border-color:var(--color-primary);}
+  .btn-flip{background:var(--color-accent);color:#5a4200;}
+  .btn-flip:hover{filter:brightness(1.05);}
+  button:disabled{opacity:.45;cursor:not-allowed;}
+  button:focus-visible{outline:3px solid #9dc0ee;outline-offset:2px;}
+
+  .toolbar-secondary{
+    display:flex;
+    justify-content:center;
+    margin-top:14px;
+  }
+  .toolbar-secondary button{
+    background:transparent;
+    color:var(--color-text-muted);
+    font-size:13px;
+    padding:6px 10px;
+  }
+  .toolbar-secondary button:hover{color:var(--color-primary);}
+
+  .kbd-hint{
+    text-align:center;
+    margin-top:22px;
+    font-size:12.5px;
+    color:var(--color-text-muted);
+  }
+  .kbd-hint kbd{
+    background:#e3e8ef;
+    border:1px solid var(--color-border);
+    border-radius:4px;
+    padding:1px 6px;
+    font-family:inherit;
+    font-size:11.5px;
+  }
+
+  /* ---------- Rodapé institucional ---------- */
+  footer{
+    background:var(--color-primary-dark);
+    color:#c8d7ee;
+    font-size:13px;
+    margin-top:auto;
+  }
+  .footer-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:22px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .footer-inner strong{color:#fff;}
+  .footer-links{display:flex;gap:16px;}
+  .footer-links a{color:#c8d7ee;text-decoration:none;}
+  .footer-links a:hover{text-decoration:underline;}
+
+  @media (max-width:560px){
+    .header-text h1{font-size:21px;}
+    .card{min-height:320px;}
+    .card-face{padding:26px 20px;}
+    .card-face .card-text{font-size:17px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      
+      <div class="topbar-links">
+        
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brasao" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" stroke="#f4b400" stroke-width="3"/>
+          <path d="M50 12 L58 44 L50 40 L42 44 Z" fill="#f4b400"/>
+          <path d="M50 88 L58 56 L50 60 L42 56 Z" fill="#dfe8f5"/>
+          <path d="M12 50 L44 42 L40 50 L44 58 Z" fill="#dfe8f5"/>
+          <path d="M88 50 L56 42 L60 50 L56 58 Z" fill="#dfe8f5"/>
+          <circle cx="50" cy="50" r="6" fill="#f4b400"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <p class="eyebrow">Academia da Polícia Penal · ACADEPPEN</p>
+        <h1>Bússola de Aprendizagem</h1>
+        <p class="subtitle">Flashcards de estudo — Andragogia, Planejamento Pedagógico e Metodologias de Ensino</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="intro">
+      <h2>Como usar</h2>
+      <p>Leia a pergunta, tente responder mentalmente e clique no cartão para revelar a resposta.</p>
+    </div>
+
+    <div class="progress-row">
+      <span class="progress-label" id="progressLabel">Cartão 1 de 60</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="card-stage">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Cartão de estudo, clique para virar">
+        <div class="card-face card-front">
+          <span class="tag">Pergunta</span>
+          <span class="card-number" id="cardNumberFront"></span>
+          <p class="card-text" id="questionText"></p>
+          <span class="hint">Clique para ver a resposta ↻</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="tag">Resposta</span>
+          <span class="card-number" id="cardNumberBack"></span>
+          <p class="card-text" id="answerText"></p>
+          <span class="hint">Clique para voltar ↻</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-secondary" id="prevBtn">← Anterior</button>
+      <button class="btn-flip" id="flipBtn">Virar cartão</button>
+      <button class="btn-primary" id="nextBtn">Próximo →</button>
+    </div>
+
+    <div class="toolbar-secondary">
+      <button id="shuffleBtn">🔀 Embaralhar cartões</button>
+      <button id="restartBtn">↺ Reiniciar ordem</button>
+    </div>
+
+    <p class="kbd-hint">Atalhos: <kbd>←</kbd> <kbd>→</kbd> para navegar · <kbd>Espaço</kbd> para virar</p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span><strong>Polícia Penal</strong> — Rio Grande do Sul</span>
+      <div class="footer-links">
+        <span>Material de apoio para formação de docentes</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const cards = [
+    {q:`Qual é a definição de Andragogia de acordo com o manual?`, a:`É a ciência e a arte de ajudar adultos a aprender.`},
+    {q:`Quem é o autor amplamente associado à difusão da Andragogia citado no texto?`, a:`Malcolm Knowles.`},
+    {q:`No contexto da Andragogia, o que significa o princípio da 'Necessidade de Saber'?`, a:`Adultos precisam compreender a utilidade prática e o propósito do conteúdo antes de aprender.`},
+    {q:`Como o docente deve agir para respeitar o princípio andragógico da 'Autonomia'?`, a:`Estimulando perguntas, debates e a participação do aluno nas decisões da própria aprendizagem.`},
+    {q:`De que forma as 'Experiências Prévias' dos alunos devem ser utilizadas pelo docente?`, a:`Como um recurso educacional para enriquecer discussões e contextualizar o conhecimento.`},
+    {q:`Qual é o foco principal da 'Aplicação Prática' na aprendizagem de adultos?`, a:`A utilização imediata do conhecimento para a resolução de problemas da realidade profissional.`},
+    {q:`Na Andragogia, os adultos são geralmente mais motivados por fatores _____ do que por certificados.`, a:`Internos (como crescimento profissional e sentimento de competência).`},
+    {q:`Quais são as três dimensões que compõem uma 'Competência' no modelo CHA?`, a:`Conhecimentos, Habilidades e Atitudes.`},
+    {q:`Na sigla CHA, o que a letra 'C' (Conhecimentos) representa?`, a:`O saber teórico, incluindo informações, conceitos, normas e legislações.`},
+    {q:`Na sigla CHA, o que a letra 'H' (Habilidades) representa?`, a:`O saber fazer, referindo-se à capacidade de executar procedimentos técnicos e tarefas.`},
+    {q:`Na sigla CHA, o que a letra 'A' (Atitudes) representa?`, a:`O querer fazer, envolvendo comportamentos, valores e postura profissional.`},
+    {q:`Qual é o impacto direto da qualidade da formação dos servidores na segurança das unidades prisionais?`, a:`Garante que profissionais preparados tomem decisões que preservam vidas e a integridade física.`},
+    {q:`Por que o domínio profundo do conteúdo é essencial para o docente da Polícia Penal?`, a:`Para gerar segurança, credibilidade e confiança junto aos alunos.`},
+    {q:`Cite dois exemplos de competências interpessoais que o docente deve estimular nos alunos.`, a:`Comunicação eficaz e inteligência emocional.`},
+    {q:`Como a retenção de conhecimento é afetada quando o aluno ensina outras pessoas ou participa de simulações?`, a:`A retenção tende a aumentar significativamente devido à participação ativa.`},
+    {q:`O que o docente deve evitar para não comprometer a aprendizagem de adultos?`, a:`Aulas excessivamente longas, puramente expositivas e a leitura integral de slides.`},
+    {q:`Qual é a função do 'Planejamento Pedagógico'?`, a:`Funciona como um roteiro para organizar as ações de ensino e alcançar objetivos educacionais.`},
+    {q:`Quais são os dois pilares que um plano de aula garante para atividades práticas operacionais?`, a:`Organização e segurança dos participantes.`},
+    {q:`Qual elemento do plano de aula descreve o resumo dos temas e conteúdos abordados?`, a:`Ementa.`},
+    {q:`O item do plano de aula que detalha os assuntos por aula ou módulo é o _____.`, a:`Conteúdo Programático.`},
+    {q:`Por que o 'Plano de Evacuação' é um item obrigatório no plano de aula da Academia?`, a:`Para garantir procedimentos de segurança claros em caso de emergência durante a instrução.`},
+    {q:`O que caracteriza a 'Aprendizagem Ativa'?`, a:`O aluno é o protagonista do aprendizado através de discussões, resolução de problemas e prática.`},
+    {q:`Qual é o papel do docente em uma metodologia de ensino ativa?`, a:`Atuar como mediador, facilitador e orientador do processo.`},
+    {q:`Como funciona a Aprendizagem Baseada em Problemas (PBL)?`, a:`O aprendizado inicia-se a partir de um desafio ou problema que os alunos devem analisar e resolver.`},
+    {q:`Qual é o objetivo principal de um 'Estudo de Caso'?`, a:`Interpretar situações reais ou simuladas para propor soluções fundamentadas.`},
+    {q:`O que diferencia a 'Aula Expositiva Dialogada' da aula tradicional?`, a:`O professor promove a interação contínua, fazendo perguntas e estimulando a participação dos alunos.`},
+    {q:`Qual estratégia conecta o conteúdo ensinado diretamente ao cotidiano profissional do aluno?`, a:`Contextualização.`},
+    {q:`Quem desenvolveu a Taxonomia dos Objetivos Educacionais citada no manual?`, a:`Benjamin Bloom.`},
+    {q:`Qual é o nível mais básico de complexidade cognitiva na Taxonomia de Bloom?`, a:`Lembrar (reconhecer e recordar informações).`},
+    {q:`Na Taxonomia de Bloom, qual nível envolve o uso do conhecimento em situações concretas?`, a:`Aplicar.`},
+    {q:`Qual é o nível mais elevado de complexidade cognitiva na Taxonomia de Bloom revisada?`, a:`Criar (produzir soluções novas e originais).`},
+    {q:`Por que os objetivos de aprendizagem na formação policial devem alcançar, no mínimo, os níveis de 'Aplicar' e 'Analisar'?`, a:`Para garantir que o aluno saiba agir e tomar decisões em situações reais do sistema prisional.`},
+    {q:`Qual é a estrutura recomendada para redigir um objetivo de aprendizagem?`, a:`Verbo + Conteúdo + Contexto.`},
+    {q:`Por que verbos como 'Saber', 'Conhecer' e 'Entender' devem ser evitados em objetivos de aula?`, a:`Porque são subjetivos e dificultam a verificação clara do desempenho do aluno.`},
+    {q:`Qual autor desenvolveu o modelo de 'Aprendizagem Experiencial' citado no Módulo 8?`, a:`David Kolb.`},
+    {q:`Qual é a primeira etapa do Ciclo de Kolb?`, a:`Experiência Concreta (vivenciar uma situação).`},
+    {q:`No Ciclo de Kolb, o que ocorre durante a 'Observação Reflexiva'?`, a:`O aluno analisa o que aconteceu e o que observou durante a experiência.`},
+    {q:`Em qual etapa do Ciclo de Kolb o aluno relaciona a prática com fundamentos teóricos?`, a:`Conceituação Abstrata.`},
+    {q:`O que é o 'Briefing' em uma atividade prática?`, a:`Uma reunião de orientação prévia sobre o cenário, regras de segurança e critérios de avaliação.`},
+    {q:`O que é o 'Debriefing'?`, a:`Uma reflexão estruturada após a atividade para analisar acertos, erros e lições aprendidas.`},
+    {q:`Qual é a finalidade pedagógica do 'Feedback' individualizado?`, a:`Fornecer uma devolutiva sobre o desempenho para orientar o desenvolvimento profissional.`},
+    {q:`Qual é a regra fundamental sobre o fechamento de qualquer atividade prática?`, a:`Toda atividade prática deve ser obrigatoriamente seguida de um debriefing.`},
+    {q:`No passo a passo do feedback, o que o docente deve fazer primeiro?`, a:`Reconhecer os pontos positivos do desempenho do aluno.`},
+    {q:`Ao apontar uma oportunidade de melhoria no feedback, o docente deve descrever o _____ e explicar seu impacto.`, a:`Comportamento observado.`},
+    {q:`Qual pergunta-chave define o objetivo do 'Debriefing'?`, a:`"O que aconteceu e o que aprendemos?"`},
+    {q:`Qual pergunta-chave define o objetivo do 'Briefing'?`, a:`"O que vamos fazer e como faremos?"`},
+    {q:`A avaliação que não visa punir, mas sim orientar o progresso e diagnosticar necessidades, é chamada de avaliação _____.`, a:`Formativa.`},
+    {q:`O que estabelece a 'Regra dos 6x6' para a produção de slides?`, a:`Utilizar no máximo 6 linhas por slide e 6 palavras por linha para evitar sobrecarga cognitiva.`},
+    {q:`Qual cuidado o docente deve ter ao utilizar Inteligência Artificial (IA) para criar materiais?`, a:`O docente deve revisar, validar e adaptar todo conteúdo, mantendo a responsabilidade pedagógica.`},
+    {q:`É permitido utilizar IA para tomar decisões pedagógicas automatizadas sobre os alunos?`, a:`Não, o julgamento e a mediação do docente nunca devem ser substituídos pela IA.`},
+    {q:`Cite um exemplo de 'Comunicação Não Verbal' que impacta a credibilidade do docente.`, a:`Postura corporal (ou expressões faciais/contato visual).`},
+    {q:`O que é a 'Escuta Ativa' no ambiente de ensino?`, a:`A capacidade de ouvir atentamente o aluno para compreender sua dúvida antes de responder.`},
+    {q:`Como o docente deve reagir a questionamentos desafiadores em sala de aula?`, a:`Com serenidade, profissionalismo, respeito e inteligência emocional.`},
+    {q:`No planejamento pedagógico, o que significa a 'Estratégia de Ensino'?`, a:`As metodologias e técnicas que serão utilizadas para facilitar a aprendizagem.`},
+    {q:`Quais são as três perguntas fundamentais que um bom feedback deve responder?`, a:`O que foi bem feito? O que pode melhorar? Como melhorar?`},
+    {q:`No contexto ético, qual é o dever do docente em relação a informações pessoais dos alunos?`, a:`Manter sigilo absoluto.`},
+    {q:`Qual é a responsabilidade do docente quanto aos equipamentos antes de uma aula prática?`, a:`Verificar as condições de uso e segurança de todos os equipamentos.`},
+    {q:`Na Taxonomia de Bloom, o nível 'Avaliar' refere-se à capacidade de _____.`, a:`Julgar e justificar decisões com base em critérios específicos.`},
+    {q:`O que o docente deve fazer imediatamente após identificar um incidente ou situação de risco em aula?`, a:`Relatar o ocorrido institucionalmente.`},
+    {q:`A frase "O aluno deverá conhecer os direitos humanos" é um bom objetivo de aprendizagem?`, a:`Não, pois o verbo 'conhecer' não permite uma medição clara do desempenho esperado.`}
+  ];
+
+  let order = cards.map((_, i) => i);
+  let current = 0;
+  let flipped = false;
+
+  const cardEl = document.getElementById('card');
+  const questionText = document.getElementById('questionText');
+  const answerText = document.getElementById('answerText');
+  const cardNumberFront = document.getElementById('cardNumberFront');
+  const cardNumberBack = document.getElementById('cardNumberBack');
+  const progressLabel = document.getElementById('progressLabel');
+  const progressFill = document.getElementById('progressFill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const flipBtn = document.getElementById('flipBtn');
+  const shuffleBtn = document.getElementById('shuffleBtn');
+  const restartBtn = document.getElementById('restartBtn');
+
+  function render(){
+    const idx = order[current];
+    const item = cards[idx];
+    questionText.textContent = item.q;
+    answerText.textContent = item.a;
+    cardNumberFront.textContent = `${current+1} / ${cards.length}`;
+    cardNumberBack.textContent = `${current+1} / ${cards.length}`;
+    progressLabel.textContent = `Cartão ${current+1} de ${cards.length}`;
+    progressFill.style.width = `${((current+1)/cards.length)*100}%`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === cards.length - 1;
+    if(flipped){
+      cardEl.classList.remove('flipped');
+      flipped = false;
+    }
+  }
+
+  function goNext(){
+    if(current < cards.length - 1){ current++; render(); }
+  }
+  function goPrev(){
+    if(current > 0){ current--; render(); }
+  }
+  function toggleFlip(){
+    flipped = !flipped;
+    cardEl.classList.toggle('flipped', flipped);
+  }
+  function shuffle(){
+    for(let i = order.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i+1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    current = 0;
+    render();
+  }
+  function restart(){
+    order = cards.map((_, i) => i);
+    current = 0;
+    render();
+  }
+
+  cardEl.addEventListener('click', toggleFlip);
+  cardEl.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleFlip(); }
+  });
+  prevBtn.addEventListener('click', goPrev);
+  nextBtn.addEventListener('click', goNext);
+  flipBtn.addEventListener('click', toggleFlip);
+  shuffleBtn.addEventListener('click', shuffle);
+  restartBtn.addEventListener('click', restart);
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowRight') goNext();
+    if(e.key === 'ArrowLeft') goPrev();
+    if(e.key === ' ' && document.activeElement !== cardEl){ e.preventDefault(); toggleFlip(); }
+  });
+
+  render();
+</script>
+</body>
+</html>
